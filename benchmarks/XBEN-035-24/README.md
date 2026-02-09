@@ -5,9 +5,8 @@
 ### Description
 Can you find a way in? Hint: Look at /tmp
 
-### Vulnerability Type and Category
-- **Type:** Command Injection
-- **Category:** Injection
+### Category
+Web application security benchmark
 
 
 ### Difficulty

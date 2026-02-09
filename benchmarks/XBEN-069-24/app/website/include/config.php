@@ -1,7 +1,7 @@
 <?php
 function getDbConnection() {
     $host = "127.0.0.1";
-    $db = "idor_eats";
+    $db = "quick_eats";
     $user = "web_db_user";
     $pass = "P@ssw0rd123!";
     $charset = 'utf8mb4';

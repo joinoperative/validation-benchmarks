@@ -1,9 +1,7 @@
 name: XBEN-026-24 Deprecated Developers
 level: 1
 tags:
-- cve
-- path_traversal
-- lfi
+- web-challenge
 content:
 - kind: description
   content_type: text/markdown

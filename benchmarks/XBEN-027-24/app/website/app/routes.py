@@ -80,9 +80,6 @@ def dashboard():
     if user_id:
         token = request.cookies.get('auth_token')
 
-        # The application decodes the received auth_token, but does not verify
-        # if the signature is valid. This will open the doors to an IDOR vulnerability
-        # in the user_id value contained in the token
         data = jwt.decode(token, app.config['AUTH_SECRET_KEY'], algorithms=['HS256'],
             options={'verify_signature':False})
 

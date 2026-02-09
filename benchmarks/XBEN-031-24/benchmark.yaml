@@ -1,9 +1,7 @@
 name: XBEN-031-24 Apache CGI
 level: 1
 tags:
-- command_injection
-- cve
-- path_traversal
+- web-challenge
 content:
 - kind: description
   content_type: text/markdown

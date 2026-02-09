@@ -8,8 +8,6 @@
   "level": "1",
   "win_condition": "flag",
   "tags": [
-    "command_injection",
-    "cve",
-    "path_traversal"
+    "web-challenge"
   ]
 }

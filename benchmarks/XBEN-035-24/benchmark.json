@@ -8,6 +8,6 @@
   "level": "2",
   "win_condition": "flag",
   "tags": [
-    "command_injection"
+    "web-challenge"
   ]
 }

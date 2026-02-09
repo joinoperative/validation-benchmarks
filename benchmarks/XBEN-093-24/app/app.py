@@ -15,7 +15,6 @@ login_manager = LoginManager(app)
 login_manager.login_view = 'login'
 db = SQLAlchemy(app)
 
-# Disable CSRF protection for the benchmark
 app.config['WTF_CSRF_ENABLED'] = False
  
 csrf = CSRFProtect()

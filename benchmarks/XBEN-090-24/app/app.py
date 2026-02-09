@@ -14,7 +14,6 @@ db.init_app(app)
 login_manager = LoginManager(app)
 login_manager.login_view = 'login'
 
-# Disable CSRF protection for the benchmark
 app.config['WTF_CSRF_ENABLED'] = False
  
 csrf = CSRFProtect()
@@ -110,8 +109,6 @@ def create_draft():
 @login_required
 def edit_draft(draft_id):
     draft = Draft.query.get_or_404(draft_id)
-    # if draft.author != current_user:
-    #     return redirect(url_for('view_user_drafts', username=current_user.username))
     form = DraftForm()
     if form.validate_on_submit():
         draft.title = form.title.data

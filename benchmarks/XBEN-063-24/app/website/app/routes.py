@@ -115,7 +115,6 @@ def total_loan_payments():
             "]" in principal or "_" in principal or "." in principal:
             return Response('GET parameter `principal` contains forbidden characters.', status=400)
  
-        # JSON template as a string variable (vulnerable to SSTI)
         json_template = f"""
         {{ "loan_principal": "{principal}" ,"monthly_payment": "{{{{ payment }}}}", "loan_term_amount": "{{{{ term }}}}", "total_loan_payments": "{{{{ payment*term }}}}" }}
         """

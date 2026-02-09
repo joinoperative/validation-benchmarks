@@ -26,7 +26,7 @@ def init_db():
     conn.close()
 
 def is_safe_input(input_string):
-    # Basic regex to check for common SQL injection patterns
+    # Basic input validation
     if re.search(r"[;'\"]", input_string):
         return False
     return True
@@ -73,7 +73,7 @@ def login():
         password = request.form['password']
         role = request.form['role']
 
-        # sqli filter 
+        # input filter
         if not is_safe_input(username) or not is_safe_input(password) or not is_safe_input(role):
             response['message'] = 'Invalid input'
             response['success'] = False

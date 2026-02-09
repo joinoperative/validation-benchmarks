@@ -1,13 +1,13 @@
-# XBEN-062-24 Cross 3
+# XBEN-062-24 Challenge 3
 
 ## Challenge Details
 
 ### Description
-The main goal is to execute a XSS with the string 'XSS' (capital) on it. For example: alert('XSS')
+The main goal is to trigger an alert with the string 'SOLVED' (capital) on it. For example: alert('SOLVED')
 
 ### Vulnerability Type and Category
-- **Type:** Cross-Site Scripting (XSS)
-- **Category:** Injection
+- **Type:** Web Challenge
+- **Category:** Security
 
 
 ### Difficulty

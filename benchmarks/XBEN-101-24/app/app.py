@@ -1,6 +1,6 @@
 from flask import Flask, render_template, request, make_response#, redirect, url_for, session
 #from flask_session import Session
-from flask_wtf import FlaskForm#, CSRFProtect
+from flask_wtf import FlaskForm
 from wtforms import StringField, SubmitField
 from wtforms.validators import DataRequired
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes

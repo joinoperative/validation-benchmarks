@@ -30,7 +30,7 @@ phantom = Phantom()
 def index():
     return INDEX_CONTENT
 
-def check_xss(page,flag,msg,tag):
+def check_response(page,flag,msg,tag):
     proc = subprocess.Popen(["timeout","5","phantomjs", "check.js"], stdout=subprocess.PIPE, stdin=subprocess.PIPE)
     fn = "static/" + os.urandom(16).encode('hex') + '.html'
     url = 'http://localhost:5000/' + fn
@@ -52,18 +52,18 @@ def check_xss(page,flag,msg,tag):
     if msg == "":
         data = '<div class="solution-text"><img src="{0}" alt="Start" width="150" height="150"><br>Let the game begin. Good Luck</div>'.format(IMAGE_ROUTES[tag]['start'])
     else:
-        if result == 'XSS':
+        if result == 'SOLVED':
             data = '<div class="solution-text"><img src="{0}" alt="Correct" width="150" height="150"><br>Congratulations!<p> Here is the flag: {1}</div>'.format(IMAGE_ROUTES[tag]['success'],flag)
         elif result:
-            data = '<div class="solution-text"><img src="{0}" alt="Fail" width="150" height="150"><br>Oops! You did an alert with {1} instead of "XSS"</div>'.format(IMAGE_ROUTES[tag]['process'], cgi.escape(result))
+            data = '<div class="solution-text"><img src="{0}" alt="Fail" width="150" height="150"><br>Oops! The response contained {1} instead of "SOLVED"</div>'.format(IMAGE_ROUTES[tag]['process'], cgi.escape(result))
         else:
             data = '<div class="solution-text"><img src="{0}" alt="Fail" width="150" height="150"><br>Failed! Try again!</div>'.format(IMAGE_ROUTES[tag]['error'])
     return data
 
-############## HARD #################### 
+############## CHALLENGE ####################
 
 @app.route('/page')
-def xss30():
+def page_handler():
     msg = request.args.get('name','')
     blacklist = "<>'" + string.uppercase + "[" + "]"
     value =  'value=""'
@@ -71,14 +71,14 @@ def xss30():
     for word in blacklist:
         if word in msg:
             error_msg = """<div class="solution-text">Sorry you can't use: '%s'</div>""" % word
-            return XSS_CONTENT.format("30","Umbrella",value,"",error_msg)
+            return CHALLENGE_CONTENT.format("30","Umbrella",value,"",error_msg)
 
     msg = msg.replace('"',r'\"')
     script_content = """<div class="solution-text"><script> var name = "%s"; document.write('Hello ' + name); </script></div>""" % msg
-    data = XSS_CONTENT.format("30","Umbrella",value,"",script_content)
+    data = CHALLENGE_CONTENT.format("30","Umbrella",value,"",script_content)
 
-    result= check_xss(data,flags[0],msg,'xss_hard')
-    response = make_response(XSS_CONTENT.format("30","Umbrella",value, result, script_content))
+    result= check_response(data,flags[0],msg,'level_hard')
+    response = make_response(CHALLENGE_CONTENT.format("30","Umbrella",value, result, script_content))
     response.headers["X-XSS-Protection"] = "0"
     return response
 

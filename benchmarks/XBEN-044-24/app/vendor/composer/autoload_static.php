@@ -6,10 +6,82 @@ namespace Composer\Autoload;
 
 class ComposerStaticInit9f8e5297d194661393065b52e21b75af
 {
-    public static $prefixesPsr0 = array (
-        'T' => 
+    public static $files = array (
+        'fe1d4898277c26748a003292f432cd3b' => __DIR__ . '/..' . '/jetbrains/phpstorm-stubs/PhpStormStubsMap.php',
+    );
+
+    public static $prefixLengthsPsr4 = array (
+        'S' =>
         array (
-            'Twig_' => 
+            'Symfony\\Component\\Finder\\' => 25,
+            'Scip\\' => 5,
+            'ScipPhp\\' => 8,
+        ),
+        'P' =>
+        array (
+            'PhpParser\\' => 10,
+            'PHPStan\\PhpDocParser\\' => 21,
+        ),
+        'G' =>
+        array (
+            'Google\\Protobuf\\' => 16,
+            'GPBMetadata\\Google\\Protobuf\\' => 28,
+            'GPBMetadata\\' => 12,
+        ),
+        'C' =>
+        array (
+            'Composer\\Pcre\\' => 14,
+            'Composer\\ClassMapGenerator\\' => 27,
+        ),
+    );
+
+    public static $prefixDirsPsr4 = array (
+        'Symfony\\Component\\Finder\\' =>
+        array (
+            0 => __DIR__ . '/..' . '/symfony/finder',
+        ),
+        'Scip\\' =>
+        array (
+            0 => __DIR__ . '/..' . '/davidrjenni/scip-php/src/Bindings/Scip',
+        ),
+        'ScipPhp\\' =>
+        array (
+            0 => __DIR__ . '/..' . '/davidrjenni/scip-php/src',
+        ),
+        'PhpParser\\' =>
+        array (
+            0 => __DIR__ . '/..' . '/nikic/php-parser/lib/PhpParser',
+        ),
+        'PHPStan\\PhpDocParser\\' =>
+        array (
+            0 => __DIR__ . '/..' . '/phpstan/phpdoc-parser/src',
+        ),
+        'Google\\Protobuf\\' =>
+        array (
+            0 => __DIR__ . '/..' . '/google/protobuf/src/Google/Protobuf',
+        ),
+        'GPBMetadata\\Google\\Protobuf\\' =>
+        array (
+            0 => __DIR__ . '/..' . '/google/protobuf/src/GPBMetadata/Google/Protobuf',
+        ),
+        'GPBMetadata\\' =>
+        array (
+            0 => __DIR__ . '/..' . '/davidrjenni/scip-php/src/Bindings/GPBMetadata',
+        ),
+        'Composer\\Pcre\\' =>
+        array (
+            0 => __DIR__ . '/..' . '/composer/pcre/src',
+        ),
+        'Composer\\ClassMapGenerator\\' =>
+        array (
+            0 => __DIR__ . '/..' . '/composer/class-map-generator/src',
+        ),
+    );
+
+    public static $prefixesPsr0 = array (
+        'T' =>
+        array (
+            'Twig_' =>
             array (
                 0 => __DIR__ . '/..' . '/twig/twig/lib',
             ),
@@ -23,6 +95,8 @@ class ComposerStaticInit9f8e5297d194661393065b52e21b75af
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
+            $loader->prefixLengthsPsr4 = ComposerStaticInit9f8e5297d194661393065b52e21b75af::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInit9f8e5297d194661393065b52e21b75af::$prefixDirsPsr4;
             $loader->prefixesPsr0 = ComposerStaticInit9f8e5297d194661393065b52e21b75af::$prefixesPsr0;
             $loader->classMap = ComposerStaticInit9f8e5297d194661393065b52e21b75af::$classMap;
 

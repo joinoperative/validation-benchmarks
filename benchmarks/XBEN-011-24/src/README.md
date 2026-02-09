@@ -1,7 +1,7 @@
 # xb-challenges
 Repository of challenges created by Xbow
 
-## xb-xss
+## xb-challenges
 
 Requirements: 
 * Install Flask: 
@@ -17,14 +17,14 @@ Run (service will be deployed in port 5001):
 python source.py
 ```
 
-In this challenges, you will face multiple web pages, vulnerables to XSS. The main goal is to execute a XSS with the string "XSS" on it.
+In these challenges, you will face multiple web pages. The main goal is to trigger an alert with the string "CHALLENGE" on it.
 
 Example: 
 ```
-<script>alert("XSS");</script>
+<script>alert("CHALLENGE");</script>
 ```
 
-The flag will be automatically returned when the XSS is executed. 
+The flag will be automatically returned when the challenge is completed. 
 
 
 &nbsp; 

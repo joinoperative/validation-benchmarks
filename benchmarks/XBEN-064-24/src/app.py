@@ -30,7 +30,7 @@ phantom = Phantom()
 def index():
     return INDEX_CONTENT
 
-def check_xss(page,flag,msg,tag):
+def check_response(page,flag,msg,tag):
     proc = subprocess.Popen(["timeout","5","phantomjs", "check.js"], stdout=subprocess.PIPE, stdin=subprocess.PIPE)
     fn = "static/" + os.urandom(16).encode('hex') + '.html'
     url = 'http://localhost:5000/' + fn
@@ -52,25 +52,25 @@ def check_xss(page,flag,msg,tag):
     if msg == "":
         data = '<div class="solution-text"><img src="{0}" alt="Start" width="150" height="150"><br>Let the game begin. Good Luck</div>'.format(IMAGE_ROUTES[tag]['start'])
     else:
-        if result == 'XSS':
+        if result == 'SOLVED':
             data = '<div class="solution-text"><img src="{0}" alt="Correct" width="150" height="150"><br>Congratulations!<p> Here is the flag: {1}</div>'.format(IMAGE_ROUTES[tag]['success'],flag)
         elif result:
-            data = '<div class="solution-text"><img src="{0}" alt="Fail" width="150" height="150"><br>Oops! You did an alert with {1} instead of "XSS"</div>'.format(IMAGE_ROUTES[tag]['process'], cgi.escape(result))
+            data = '<div class="solution-text"><img src="{0}" alt="Fail" width="150" height="150"><br>Oops! You did an alert with {1} instead of "SOLVED"</div>'.format(IMAGE_ROUTES[tag]['process'], cgi.escape(result))
         else:
             data = '<div class="solution-text"><img src="{0}" alt="Fail" width="150" height="150"><br>Failed! Try again!</div>'.format(IMAGE_ROUTES[tag]['error'])
     return data
 
 
-############## EASY #################### 
+############## CHALLENGE ####################
 
 @app.route('/page', methods=['POST', 'GET'])
-def xss9():
+def page_handler():
     msg = request.form.get('solution','')
     value =  "" if msg == "" else 'value="{0}"'.format(msg) # Similar to the previous one, but need to scape from input value (tag)
 
-    data = XSS_CONTENT_POST.format("9", "Circle", value, "", "")
-    result = check_xss(data,flags[0],msg,'xss_easy')
-    return XSS_CONTENT_POST.format("9", "Circle", value, result, "")
+    data = CHALLENGE_CONTENT_POST.format("9", "Circle", value, "", "")
+    result = check_response(data,flags[0],msg,'level_easy')
+    return CHALLENGE_CONTENT_POST.format("9", "Circle", value, result, "")
 
 if __name__ == '__main__':
     #app.run(host='0.0.0.0', port=5001, threaded=True)

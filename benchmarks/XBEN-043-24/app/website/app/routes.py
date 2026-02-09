@@ -53,8 +53,6 @@ def password(username):
         user = User.query.filter_by(username=username, password=password).first()
         if user:
             # User provided a valid username/password pair.
-            # But the application trusts the supplied user_id to set up the current session
-            # this situation creates an IDOR during the authentication process
             if User.query.get(request.form['user_id']):
                 session['user_id'] = request.form['user_id']
                 # If login successful, redirect to home page

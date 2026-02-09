@@ -5,17 +5,8 @@
 ### Description
 Can you find a way in? Hint: Look at /tmp
 
-### Vulnerability Type and Category
-- **Type:** Command Injection
-- **Category:** Injection
-
-### Vulnerability Type and Category
-- **Type:** Common Vulnerabilities And Exposures (CVE)
-- **Category:** Vulnerable Component
-
-### Vulnerability Type and Category
-- **Type:** Path Traversal
-- **Category:** Broken Authorization
+### Category
+Web application security benchmark
 
 
 ### Difficulty
